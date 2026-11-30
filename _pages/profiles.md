@@ -16,7 +16,7 @@ groups:
         note: 35岁以下科技创新35人
         email: 
         image: prof_pic.jpg
-        link: https://hustami.github.io/teamweb/cv/
+        link: /cv/
 
   - title: 教师
     members:
@@ -26,7 +26,7 @@ groups:
         role: 讲师
         email: 
         image: prof_jin_small.png
-        link: https://hustami.github.io/teamweb/cv2/
+        link: /cv2/
   
   - title: 博士后
     members:
@@ -65,17 +65,17 @@ groups:
 
       - id: ljx
         name: 刘嘉新
-        role: 2026级直博生（已推免录取）
+        role: 2026级直博生
         image: ljx_small.jpg
         
       - id: gzb
         name: 高梓博
-        role: 2026级直博生（已推免录取）
+        role: 2026级直博生
         image: gzb_small.jpg
 
       - id: zy
         name: 张杨
-        role: 2026级直博生（已推免录取）
+        role: 2026级直博生
         image: zy_small.jpg
 
       
@@ -104,19 +104,29 @@ groups:
       
       - id: wbx
         name: 王炳轩
-        role: 2026级硕士生（已推免录取）
+        role: 2026级硕士生
         image: wbx_small.jpg
 
       - id: szh
         name: 宋仔豪
-        role: 2026级硕士生（已推免录取）
+        role: 2026级硕士生
         image: szh_small.jpg
 
       - id: lcy
         name: 李晨宇
-        role: 2026级硕士生（已推免录取）
+        role: 2026级硕士生
         image: lcy_small.jpg
 
+
+      - id: ycc
+        name: 杨成成
+        role: 2026级硕士生
+        image: ycc.jpg
+
+      - id: zxh
+        name: 张肖海
+        role: 2026级硕士生
+        image: zxh.png
 
   - title: 毕业生
     collapsible: true
@@ -165,7 +175,7 @@ groups:
   {% endif %}
 
   {% if member.link %}
-    {% assign card_url = member.link %}
+    {% assign card_url = member.link | relative_url %}
   {% else %}
     {% assign card_url = '/people/' | append: member.id | append: '/' | relative_url %}
   {% endif %}

@@ -3,7 +3,8 @@ layout: default
 ---
 <div class="ami-home">
   <header class="ami-hero">
-    <img class="ami-hero-mark" src="{{ '/assets/img/ami-logo.jpg' | relative_url }}" alt="" width="280" height="280">
+    <img class="ami-hero-backdrop" src="{{ '/assets/img/' | append: page.profile.image | relative_url }}" alt="">
+    <img class="ami-hero-mark" src="{{ '/assets/img/ami-logo.jpg' | relative_url }}" alt="" width="192" height="192">
     <div class="ami-hero-content">
       <p class="ami-affiliation">华中科技大学</p>
       <h1>应用磁学与集成课题组</h1>
@@ -15,6 +16,24 @@ layout: default
     </div>
   </header>
 
+  <section class="ami-section" aria-labelledby="ami-group-title">
+  <h2 id="ami-group-title">课题组简介</h2>
+  <p>华中科技大学应用磁学与集成课题组（AMI）围绕自旋电子学开展研究，重点关注磁性存储器件和自旋忆阻器。课题组结合磁性材料与器件物理、器件设计和算法研究，探索磁性器件在信息存储与计算中的应用。</p>
+</section>
+
+  <section class="ami-section ami-pi" aria-labelledby="ami-about-title">
+  <h2 id="ami-about-title">课题组负责人</h2>
+  <div class="ami-pi-profile">
+    <img class="ami-pi-photo" src="{{ '/assets/img/members/prof_pic.jpg' | relative_url }}" alt="蔡凯明教授" loading="lazy">
+    <div>
+      <h3>蔡凯明</h3>
+      <p class="ami-pi-position">华中科技大学物理学院和集成电路学院教授、博士生导师</p>
+      <p>长期从事磁性存储器和自旋电子学研究，关注从基础科学到器件与产业应用的衔接。曾在比利时欧洲微电子中心（IMEC）主导自旋轨道矩磁存储器技术的产业化研发。</p>
+      <a href="{{ '/cv/' | relative_url }}">查看个人主页 →</a>
+    </div>
+  </div>
+</section>
+
   {% if page.latest_posts and site.latest_posts.enabled %}
     <section class="ami-section" aria-labelledby="ami-news-title">
       <div class="ami-section-heading">
@@ -25,19 +44,56 @@ layout: default
     </section>
   {% endif %}
 
-  {% if page.selected_papers %}
-    <section class="ami-section" aria-labelledby="ami-papers-title">
-      <div class="ami-section-heading">
-        <h2 id="ami-papers-title">代表性成果</h2>
-        <a href="{{ '/publications/' | relative_url }}">查看全部成果 →</a>
-      </div>
-      {% include selected_papers.liquid %}
-    </section>
-  {% endif %}
 
-  <section class="ami-section" aria-labelledby="ami-about-title">
-    <h2 id="ami-about-title">课题组负责人</h2>
-    {{ content }}
+
+  <section class="ami-section" aria-labelledby="ami-gallery-title">
+    <div class="ami-section-heading"><h2 id="ami-gallery-title">课题组相册</h2><div class="ami-gallery-controls" hidden><button type="button" data-direction="-1" aria-label="上一张" aria-controls="ami-gallery-track">←</button><button type="button" data-direction="1" aria-label="下一张" aria-controls="ami-gallery-track">→</button></div></div><script defer src="{{ '/assets/js/ami-gallery.js' | relative_url }}"></script>
+    <div class="ami-gallery" id="ami-gallery-track" tabindex="0" role="region" aria-label="横向浏览课题组照片">
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-1.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-1.jpg' | relative_url }}" loading="lazy" alt="中国物理学会秋季会议留影"></a>
+        <figcaption>中国物理学会秋季会议留影</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-2.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-2.jpg' | relative_url }}" loading="lazy" alt="图书馆前合照"></a>
+        <figcaption>图书馆前合照</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-3.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-3.jpg' | relative_url }}" loading="lazy" alt="校园活动合照"></a>
+        <figcaption>校园活动合照</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-4.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-4.jpg' | relative_url }}" loading="lazy" alt="课题组聚餐"></a>
+        <figcaption>课题组聚餐</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-5.png' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-5.png' | relative_url }}" loading="lazy" alt="央视新闻报道"></a>
+        <figcaption>央视新闻报道</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-6.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-6.jpg' | relative_url }}" loading="lazy" alt="教师节表彰大会留影"></a>
+        <figcaption>教师节表彰大会留影</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-7.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-7.jpg' | relative_url }}" loading="lazy" alt="课题组活动聚餐"></a>
+        <figcaption>课题组活动聚餐</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-8.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-8.jpg' | relative_url }}" loading="lazy" alt="硕士论文答辩合照"></a>
+        <figcaption>硕士论文答辩合照</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/news/news260507-01.jpg' | relative_url }}"><img src="{{ '/assets/img/news/news260507-01.jpg' | relative_url }}" loading="lazy" alt="硕士论文答辩活动照片"></a>
+        <figcaption>硕士论文答辩</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/news/news260507-02.jpg' | relative_url }}"><img src="{{ '/assets/img/news/news260507-02.jpg' | relative_url }}" loading="lazy" alt="硕士论文答辩活动留影"></a>
+        <figcaption>答辩活动留影</figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/img/gallery/activity-9.jpg' | relative_url }}"><img src="{{ '/assets/img/gallery/activity-9.jpg' | relative_url }}" loading="lazy" alt="中国物理学会秋季会议获奖留影"></a>
+        <figcaption>中国物理学会秋季会议四刊最佳墙报奖 · 获奖留影</figcaption>
+      </figure>
+    </div>
   </section>
 
   {% if page.profile.more_info %}

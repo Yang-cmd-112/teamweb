@@ -95,7 +95,7 @@ html[data-theme="dark"] body.ami-site {
     .ami-site .post-list .card-img { margin-top: .6rem; }
 }
 .ami-nav-logo { display: inline-flex; margin-right: .65rem; }
-.ami-nav-logo img, .ami-hero-mark {
+.ami-nav-logo img {
   object-fit: cover;
   border-radius: 50%;
   background: white;
@@ -111,14 +111,7 @@ html[data-theme="dark"] body.ami-site {
 }
 .ami-home .ami-hero-content { position: relative; z-index: 1; }
 .ami-home .ami-hero h1, .ami-home .ami-hero p { color: #fff; }
-.ami-hero-mark {
-  position: absolute;
-  top: 9%;
-  right: 7%;
-  width: clamp(6rem, 18vw, 15rem);
-  height: auto;
-  aspect-ratio: 1;
-}
+
 .ami-people-index {
   display: flex;
   flex-wrap: wrap;
@@ -206,6 +199,241 @@ html[data-theme="dark"] body.ami-site {
   outline-offset: 3px;
 }
 @media (max-width: 575px) {
-  .ami-home .ami-hero-mark { top: 1.5rem; right: 1.5rem; }
   .ami-site .lab-members-page .lab-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ami-home .ami-hero {
+  min-height: clamp(24rem, 61vw, 38rem);
+  background: #0a2039;
+}
+.ami-home .ami-hero-backdrop,
+.ami-home .ami-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ami-home .ami-hero-backdrop {
+  object-fit: cover;
+  object-position: center 48%;
+  z-index: -2;
+}
+.ami-home .ami-hero::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(5, 20, 36, .96), rgba(5, 20, 36, .66) 49%, rgba(5, 20, 36, .1) 100%);
+}
+.ami-home .ami-hero h1 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+  line-height: 1.2;
+}
+.ami-home .ami-hero p {
+  color: #e6eef7;
+  font-size: clamp(.95rem, 1.65vw, 1.16rem);
+  margin: 0 0 1.2rem;
+}
+.ami-home .ami-hero p.ami-affiliation {
+  font-size: .88rem;
+  letter-spacing: .12em;
+  margin-bottom: .55rem;
+}
+.ami-home .ami-hero-links a { font-size: .95rem; padding: .5rem .9rem; }
+@media (max-width: 575px) {
+  .ami-home .ami-hero { min-height: 24rem; }
+  .ami-home .ami-hero-content { padding: 1.35rem; }
+}
+body.ami-site {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.ami-site #navbar .nav-link {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.ami-site .post-header h1,
+.ami-site .header-bar h1 {
+  font-size: clamp(1.65rem, 3.25vw, 2.35rem);
+  line-height: 1.22;
+}
+.ami-site .ami-section h2,
+.ami-site .lab-section-title {
+  font-size: clamp(1.2rem, 2.35vw, 1.55rem);
+  line-height: 1.3;
+}
+.ami-site .lab-members-page .lab-name-cn,
+.ami-site .post-list .post-title {
+  font-size: clamp(1.05rem, 2vw, 1.23rem);
+}
+.ami-site .post-list .post-meta,
+.ami-site .lab-role { font-size: .9rem; }
+.ami-home .ami-hero h1 {
+  font-size: clamp(1.65rem, 4.2vw, 2.8rem);
+}
+
+/* Campus photograph and lower-left title block. */
+.ami-home .ami-hero {
+  min-height: clamp(26rem, 65vw, 43rem);
+  border-radius: clamp(.9rem, 2.4vw, 1.8rem);
+}
+.ami-home .ami-hero::after {
+  background: linear-gradient(to top, rgba(6, 20, 34, .96), rgba(6, 20, 34, .76) 36%, rgba(6, 20, 34, .12) 78%, transparent);
+}
+.ami-home .ami-hero-content {
+  padding: clamp(1.45rem, 5.3vw, 3.75rem);
+}
+body.ami-site .ami-home .ami-hero h1 {
+  color: #fff;
+  font-size: clamp(1.85rem, 4.7vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.16;
+  margin-bottom: .7rem;
+}
+body.ami-site .ami-home .ami-hero p {
+  color: #ecf3fa;
+  font-size: clamp(1rem, 2.1vw, 1.45rem);
+  margin-bottom: clamp(1rem, 2.8vw, 1.8rem);
+}
+body.ami-site .ami-home .ami-hero p.ami-affiliation {
+  font-size: clamp(.95rem, 1.8vw, 1.25rem);
+  margin-bottom: .65rem;
+}
+.ami-home .ami-hero-links a {
+  font-size: clamp(.95rem, 1.65vw, 1.22rem);
+  padding: .65em 1.05em;
+  border-color: rgba(255, 255, 255, .9);
+  border-radius: .5rem;
+}
+@media (max-width: 575px) {
+  .ami-home .ami-hero { min-height: 26rem; }
+  .ami-home .ami-hero-content { padding: 1.4rem; }
+}
+.ami-site .ami-nav-logo { flex: 0 0 auto; }
+.ami-site .ami-nav-logo img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  max-width: none;
+  object-fit: contain;
+}
+.ami-home .ami-hero-mark {
+  position: absolute;
+  z-index: 0;
+  top: clamp(1.2rem, 3.5vw, 2.6rem);
+  right: clamp(1.2rem, 4vw, 3rem);
+  width: clamp(7rem, 17vw, 12rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 6px 24px rgb(5 20 36 / 24%);
+}
+@media (max-width: 575px) {
+  .ami-home .ami-hero-mark { width: clamp(5.75rem, 23vw, 7rem); }
+}
+body.ami-site {
+  --ami-page-gutter: clamp(1rem, 3vw, 3rem);
+}
+body.ami-site > .container[role="main"],
+body.ami-site #navbar > .container {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--ami-page-gutter);
+}
+body.ami-site .ami-home .ami-hero {
+  min-height: clamp(26rem, 47vw, 43rem);
+}
+body.ami-site .ami-home .ami-section {
+  max-width: 62rem;
+  margin-inline: auto;
+}
+body.ami-site .ami-home .intro-text {
+  width: auto;
+  max-width: none;
+}
+body.ami-site article.post-content {
+  max-width: 78ch;
+  margin-inline: auto;
+}
+
+.ami-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.ami-gallery figure { margin: 0; }
+.ami-gallery a {
+  display: block;
+  background: var(--ami-panel);
+  border-radius: .65rem;
+  border: 1px solid var(--ami-line);
+  overflow: hidden;
+}
+.ami-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.ami-gallery .ami-gallery-research img { object-fit: contain; }
+.ami-gallery figcaption { margin-top: .55rem; font-size: .95rem; line-height: 1.45; }
+@media (max-width: 767px) {
+  .ami-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 479px) {
+  .ami-gallery { grid-template-columns: minmax(0, 1fr); }
+}
+.ami-gallery {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2rem) / 3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: .7rem;
+}
+.ami-gallery figure { min-width: 0; scroll-snap-align: start; }
+.ami-gallery-controls { display: flex; gap: .5rem; }
+.ami-gallery-controls[hidden] { display: none; }
+.ami-gallery-controls button {
+  border: 1px solid var(--ami-line);
+  border-radius: .4rem;
+  background: var(--ami-panel);
+  color: var(--global-text-color);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+@media (max-width: 767px) {
+  .ami-gallery { grid-auto-columns: calc((100% - 1rem) / 2); }
+}
+@media (max-width: 479px) {
+  .ami-gallery { grid-auto-columns: 88%; }
+}
+
+body.ami-site .ami-home .ami-hero {
+  min-height: clamp(26rem, 41vw, 36rem);
+}
+.ami-pi-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin-top: 1.1rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--ami-line);
+  border-radius: .75rem;
+  background: var(--ami-panel);
+}
+.ami-pi-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: .45rem;
+}
+.ami-pi-profile h3 { font-weight: 700; }
+.ami-pi-position { color: var(--global-text-color-light); }
+@media (max-width: 575px) {
+  .ami-pi-profile { grid-template-columns: minmax(0, 1fr); }
+  .ami-pi-photo { width: min(100%, 10rem); }
 }

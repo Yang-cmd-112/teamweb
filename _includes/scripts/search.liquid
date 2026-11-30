@@ -1,6 +1,6 @@
 {% if site.search_enabled %}
   <script type="module" src="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"></script>
-  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="Type to start searching"></ninja-keys>
+  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="搜索姓名、新闻或关键词"></ninja-keys>
   <script>
     let searchTheme = determineComputedTheme();
     const ninjaKeys = document.querySelector('ninja-keys');
@@ -26,6 +26,27 @@
 
     // add the home and posts menu items
     ninja.data = [
+      {%- assign people = site.pages | where: 'permalink', '/people/' | first -%}
+      {%- for group in people.groups -%}
+        {%- for member in group.members -%}
+          {%- assign member_url = member.link -%}
+          {%- if group.clickable == false -%}
+            {%- assign member_url = '/people/#team-' | append: forloop.parentloop.index -%}
+          {%- elsif member_url == blank -%}
+            {%- assign member_url = '/people/' | append: member.id | append: '/' -%}
+          {%- endif -%}
+          {%- assign detail_path = '/people/' | append: member.id | append: '/' -%}
+          {%- assign detail = site.pages | where: 'permalink', detail_path | first -%}
+          {%- capture terms -%}{{ member.name_en }} {{ member.role }} {{ detail.search_keywords }}{%- endcapture -%}
+          {
+            id: {{ member.id | prepend: 'member-' | jsonify }},
+            title: {{ member.name | escape | jsonify }},
+            description: {{ terms | strip | escape | jsonify }},
+            section: '科研团队',
+            handler: () => { window.location.href = {{ member_url | relative_url | jsonify }}; },
+          },
+        {%- endfor -%}
+      {%- endfor -%}
       {%- for page in site.pages -%}
         {%- if page.permalink == '/' -%}{%- assign about_title = page.title | strip -%}{%- endif -%}
       {%- endfor -%}

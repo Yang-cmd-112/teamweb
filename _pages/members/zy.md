@@ -3,6 +3,7 @@ layout: page
 title: 
 permalink: /people/zy/
 nav: false
+search_keywords: 磁性存储器件 自旋电子学
 ---
 
 <div class="member-detail">

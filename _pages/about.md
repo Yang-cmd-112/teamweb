@@ -11,6 +11,7 @@ profile:
     <p>科技楼北405  </p>
     <p>华中科技大学</p>
     <p>湖北省武汉市洪山区珞喻路1037号</p>
+    <p>课题组邮箱：<a href="mailto:ami_hust@hotmail.com">ami_hust@hotmail.com</a></p>
 
 news: false # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
