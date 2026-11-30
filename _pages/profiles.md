@@ -136,16 +136,21 @@ groups:
 ---
 
 <div class="lab-members-page">
+<nav class="ami-people-index" aria-label="成员分组">
+{% for group in page.groups %}
+  <a href="#team-{{ forloop.index }}">{{ group.title }}</a>
+{% endfor %}
+</nav>
 
   {% for group in page.groups %}
 
     {% if group.collapsible %}
-    <details class="lab-section lab-collapsible-section">
+    <details id="team-{{ forloop.index }}" class="lab-section lab-collapsible-section">
       <summary class="lab-section-title lab-section-summary">
         {{ group.title }}
       </summary>
     {% else %}
-    <section class="lab-section">
+    <section id="team-{{ forloop.index }}" class="lab-section">
       <h2 class="lab-section-title">{{ group.title }}</h2>
     {% endif %}
 
@@ -172,7 +177,7 @@ groups:
   {% endif %}
 
       <div class="lab-photo-box">
-        <img src="{{ '/assets/img/members/' | append: member.image | relative_url }}" alt="{{ member.name }}">
+        <img src="{{ '/assets/img/members/' | append: member.image | relative_url }}" alt="" loading="lazy">
       </div>
 
       <div class="lab-info">

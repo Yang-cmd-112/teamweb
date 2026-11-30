@@ -38,14 +38,6 @@ html[data-theme="dark"] body.ami-site {
   color: #10283c;
   background: #fff;
 }
-.ami-home .ami-home-photo { margin: 1rem 0 0; }
-.ami-home .ami-hero-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2.35;
-  object-fit: cover;
-  border-radius: 12px;
-}
 .ami-home .ami-section {
   margin-top: clamp(2rem, 4vw, 3.2rem);
   padding-top: 1rem;
@@ -100,6 +92,120 @@ html[data-theme="dark"] body.ami-site {
   padding-bottom: 1rem;
 }
 @media (max-width: 575px) {
-  .ami-home .ami-hero-image { aspect-ratio: 1.55; }
-  .ami-site .post-list .card-img { margin-top: .6rem; }
+    .ami-site .post-list .card-img { margin-top: .6rem; }
+}
+.ami-nav-logo { display: inline-flex; margin-right: .65rem; }
+.ami-nav-logo img, .ami-hero-mark {
+  object-fit: cover;
+  border-radius: 50%;
+  background: white;
+}
+.ami-home .ami-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(26rem, 49vw, 34rem);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 85% 22%, #285b88, transparent 60%), #0a2039;
+}
+.ami-home .ami-hero-content { position: relative; z-index: 1; }
+.ami-home .ami-hero h1, .ami-home .ami-hero p { color: #fff; }
+.ami-hero-mark {
+  position: absolute;
+  top: 9%;
+  right: 7%;
+  width: clamp(6rem, 18vw, 15rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+.ami-people-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0 0 2rem;
+}
+.ami-people-index a {
+  border: 1px solid var(--ami-line);
+  padding: .35rem .7rem;
+  border-radius: 4px;
+}
+.ami-site .lab-section { scroll-margin-top: 7rem; }
+.ami-site .lab-members-page .lab-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1.5rem;
+}
+.ami-site .lab-members-page .lab-card {
+  display: grid;
+  grid-template-columns: minmax(75px, 32%) 1fr;
+  align-items: start;
+  gap: 1rem;
+  text-align: left;
+  padding: 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--ami-line);
+  border-radius: 0;
+  background: transparent;
+}
+.ami-site .lab-members-page .lab-photo-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.ami-site .lab-members-page .lab-info { padding: 0; text-align: left; }
+.ami-site .lab-members-page .lab-divider { display: none; }
+.ami-site:not(.ami-index) .post-header,
+.ami-site:not(.ami-index) .header-bar {
+  border-left: 0;
+  border-bottom: 2px solid var(--ami-accent);
+  padding: .6rem 0 1rem;
+}
+.ami-site .post-list > li {
+  border: 0;
+  border-bottom: 1px solid var(--ami-line);
+  border-radius: 0;
+  padding: 1.2rem 0;
+}
+.ami-site .publications ol.bibliography > li { padding: 1rem 0 1.4rem; }
+
+.ami-site .lab-members-page .lab-grid-one {
+  grid-template-columns: minmax(0, 38rem);
+}
+.ami-site .lab-members-page .lab-grid-one .lab-card {
+  grid-template-columns: minmax(100px, 34%) minmax(0, 1fr);
+}
+.ami-site .lab-members-page .lab-name-cn {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.ami-site .lab-members-page .lab-role { margin-top: .35rem; }
+.ami-site .lab-members-page a.lab-card:hover .lab-name-cn {
+  color: var(--ami-accent);
+}
+.ami-site .publications ol.bibliography > li .title {
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ami-site .projects .card {
+  border: 1px solid var(--ami-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ami-panel);
+  box-shadow: none;
+}
+.ami-site .project .card-title { font-weight: 700; }
+.ami-site .post-list > li .post-meta { color: var(--global-text-color-light); }
+.ami-site .post-list > li .post-title { line-height: 1.35; }
+.ami-site #navbar .nav-link:focus-visible,
+.ami-site .ami-people-index a:focus-visible,
+.ami-site .lab-card:focus-visible {
+  outline: 2px solid var(--ami-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 575px) {
+  .ami-home .ami-hero-mark { top: 1.5rem; right: 1.5rem; }
+  .ami-site .lab-members-page .lab-grid { grid-template-columns: minmax(0, 1fr); }
 }

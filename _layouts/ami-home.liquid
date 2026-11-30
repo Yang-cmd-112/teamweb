@@ -1,10 +1,9 @@
 ---
 layout: default
 ---
-{% assign hero_image = page.profile.image | prepend: '/assets/img/' %}
-
 <div class="ami-home">
   <header class="ami-hero">
+    <img class="ami-hero-mark" src="{{ '/assets/img/ami-logo.jpg' | relative_url }}" alt="" width="280" height="280">
     <div class="ami-hero-content">
       <p class="ami-affiliation">华中科技大学</p>
       <h1>应用磁学与集成课题组</h1>
@@ -15,9 +14,6 @@ layout: default
       </nav>
     </div>
   </header>
-  <figure class="ami-home-photo">
-  <img class="ami-hero-image" src="{{ hero_image | relative_url }}" alt="">
-  </figure>
 
   {% if page.latest_posts and site.latest_posts.enabled %}
     <section class="ami-section" aria-labelledby="ami-news-title">
